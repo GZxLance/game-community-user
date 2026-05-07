@@ -47,7 +47,7 @@
 						<!-- 图片 -->
 							<div class="row_1" v-if="imgList.length">
 									<div class="diy_img" v-for="(item,index) in imgList" :key="item+index">
-									<img :src="$fullUrl(obj[item.name])" />
+									<img :src="$fullUrl(obj[item.name])" @error="$event.target.src='/img/error.png'" />
 								</div>
 							
 							</div>

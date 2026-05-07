@@ -10,7 +10,7 @@
 							<span>{{item.title}}:</span>
 						</div>
 						<div class="diy_field diy_img">
-							<img :src="$fullUrl(o[item.name])" style="width:100%;height:100%" />
+							<img :src="$fullUrl(o[item.name])" style="width:100%;height:100%" @error="$event.target.src='/img/error.png'" />
 						</div>
 					</div>
 				</div>
@@ -69,7 +69,7 @@
 						</span>
 					</td>
 												<td class="diy_field" v-if="$check_field('get','cover_image','/community_post/list')">
-						<img class="diy_img" :src="$fullUrl(o['cover_image'])" />
+						<img class="diy_img" :src="$fullUrl(o['cover_image'])" @error="$event.target.src='/img/error.png'" />
 					</td>
 								</tr>
 			</table>
@@ -87,7 +87,7 @@
 							
     						</div>
     						<div class="diy_field diy_img">
-    							<img :src="$fullUrl(o[item.name])" style="width:100%;height:100%" />
+    							<img :src="$fullUrl(o[item.name])" style="width:100%;height:100%" @error="$event.target.src='/img/error.png'" />
     						</div>
                       
     					</div>

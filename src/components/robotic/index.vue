@@ -111,11 +111,14 @@ export default {
   .robotic-icon {
     position: fixed;
     top: 166px;
-    left: -4px;
-    width: 50px;
-    height: 50px;
+    left: -9px;
+    width: 60px;
+    height: 60px;
     cursor: pointer;
     z-index: 99999;
+    background-color: transparent;
+    object-fit: contain;
+    border-radius: 50%;
   }
 
   .robotic-content {

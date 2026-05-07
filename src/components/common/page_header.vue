@@ -9,26 +9,76 @@
 
                 <div class="conton-top">
                   <router-link to="/">
-                  <div class="logo">基于Spring Boot + Vue的游戏玩家社区平台</div>
+                    <div class="logo">
+                      <img src="/logo.png" alt="" class="logo-icon">
+                      <span class="logo-text">Lance游戏玩家社区</span>
+                    </div>
                   </router-link>
 
+                  <div ref="nav_target" class="nav_inline">
+                    <ul class="nav_ul_inline">
+                      <li class="nav_li_inline" :class="{active:$route.path==='/'}">
+                        <router-link to="/" class="nav_a_inline">首页</router-link>
+                      </li>
+                      <li class="nav_li_inline" v-if="$check_action('/notice/list','get')" :class="{active:$route.path==='/notice/list'}">
+                        <router-link to="/notice/list" class="nav_a_inline">通知公告</router-link>
+                      </li>
+                      <li class="nav_li_inline" v-if="$check_action('/article/list','get')" :class="{active:$route.path==='/article/list'}">
+                        <router-link to="/article/list" class="nav_a_inline">游戏资讯</router-link>
+                      </li>
+                      <li class="nav_li_inline" v-if="$check_action('/goods/list','get') || $check_action('/cart/list','get') || $check_action('/order/list','get') || $check_action('/benefits_mall/list','get')">
+                        <el-dropdown>
+                          <span class="el-dropdown-link nav_a_inline">
+                            官方商城<i class="el-icon-arrow-down el-icon--right"></i>
+                          </span>
+                          <el-dropdown-menu slot="dropdown">
+                            <div class="dro">
+                              <li class="dro_li" :class="{active:$route.path==='/goods/list'}">
+                                <router-link to="/goods/list" class="nav_a_inline">道具商城</router-link>
+                              </li>
+                              <li class="dro_li" :class="{active:$route.path==='/cart/list'}">
+                                <router-link to="/cart/list" class="nav_a_inline">我的购物车</router-link>
+                              </li>
+                              <li class="dro_li" :class="{active:$route.path==='/order/list'}">
+                                <router-link to="/order/list" class="nav_a_inline">我的订单</router-link>
+                              </li>
+                              <li class="dro_li" :class="{active:$route.path==='/benefits_mall/list'}">
+                                <router-link to="/benefits_mall/list" class="nav_a_inline">福利商城</router-link>
+                              </li>
+                            </div>
+                          </el-dropdown-menu>
+                        </el-dropdown>
+                      </li>
+                      <li v-if="o.table_name !== 'benefits_mall' && o.table_name !== 'goods' && o.table_name !== 'cart' && o.table_name !== 'order' && nav_top && i < top_max && $check_action(o.path, 'get')" v-for="(o,i) in nav_top" v-bind:key="i" class="nav_li_inline" :class="{active:$route.path===o.path}">
+                        <router-link :to="o.path" class="nav_a_inline">{{o.page_title}}</router-link>
+                      </li>
+                      <li v-if="nav_top.length > top_max" class="nav_li_inline">
+                        <div ref="more" class="more" @click="change()">
+                          <span class="more_text">更多</span>
+                          <span class="caret" v-bind:style="{transform: 'rotate('+ angle1 +'deg)'}"/>
+                        </div>
+                        <div v-show="show" class="dropdown">
+                          <div v-if="i >= top_max && o.table_name !== 'benefits_mall' && o.table_name !== 'goods' && o.table_name !== 'cart' && o.table_name !== 'order'" class="item" v-for="(o,i) in nav_top">
+                            <router-link :to="o.path" class="nav_a_inline">{{o.page_title}}</router-link>
+                          </div>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+
                   <div ref="search" class="search-box">
-                  <input class="search-txt" v-model.trim="search_val" type="text" placeholder="输入关键词">
-                  <div class="search-btn" @click="submit_search">
-                    <svg viewBox="0 0 16 16" width="1em" height="1em"
-                         focusable="false" role="img" aria-label="search"
-                         xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-                         class="bi-search b-icon bi">
-                      <g>
-                        <path
-                            d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z">
-
-                        </path>
-                      </g>
-                    </svg>
+                    <input class="search-txt" v-model.trim="search_val" type="text" placeholder="输入关键词">
+                    <div class="search-btn" @click="submit_search">
+                      <svg viewBox="0 0 16 16" width="1em" height="1em"
+                           focusable="false" role="img" aria-label="search"
+                           xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                           class="bi-search b-icon bi">
+                        <g>
+                          <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"></path>
+                        </g>
+                      </svg>
+                    </div>
                   </div>
-                  </div>
-
 
                   <div class="user" v-if="!user.user_id">
                     <router-link class="ml" :to="o.url" v-for="(o, i) in not_login_dropdown" :key="i">
@@ -36,114 +86,36 @@
                     </router-link>
                   </div>
                   <div ref="my" v-else class="user">
-                            <el-badge :value="msgSum" :hidden="msgSum!=0?false:true" :max="99" class="" style="margin-right: 30px;" v-if="messageInformListAll.length > 0">
+                    <el-badge :value="msgSum" :hidden="msgSum!=0?false:true" :max="99" class="" style="margin-right: 30px;" v-if="messageInformListAll.length > 0">
                       <i class="el-icon-bell" @click="drawer = true" style="font-size: 24px;font-weight: 700;"></i>
                     </el-badge>
-                            <div ref="own" class="own" @click="my()">
+                    <div ref="own" class="own" @click="my()">
                       <div class="user_pr">
-                        <div class="img_box" >
+                        <div class="img_box">
                           <img class="user_img" style="width: 40px;" :src="$fullUrl(user_avatar)" alt="">
                         </div>
-                        <div class="own_text" >{{ user_nickname }}    <span class="caret" v-bind:style="{transform: 'rotate('+ angle2 +'deg)'}"/> </div>
+                        <div class="own_text">{{ user_nickname }}    <span class="caret" v-bind:style="{transform: 'rotate('+ angle2 +'deg)'}"/></div>
                       </div>
-
                     </div>
                     <div v-show="my_show" class="dropdown">
                       <div class="my_item" v-for="(o,i) in my_nav">
-                        <router-link :to="o.url">
-                          {{o.name}}
-                        </router-link>
+                        <router-link :to="o.url">{{o.name}}</router-link>
                       </div>
-									  <div class="my_item" v-if="my_home_page_auth">
-                        <router-link :to="'/user/my_home_page?follower_id=' + user.user_id">
-                          我的主页
-                        </router-link>
-                      </div>
-				                      <div class="my_item">
-                        <router-link to="/user_center/index">
-                          个人中心
-                        </router-link>
+                      <div class="my_item" v-if="my_home_page_auth">
+                        <router-link :to="'/user/my_home_page?follower_id=' + user.user_id">我的主页</router-link>
                       </div>
                       <div class="my_item" @click="sign_out()">
-                        <router-link to="/">
-                          退出
-                        </router-link>
+                        <router-link to="/">退出</router-link>
                       </div>
                     </div>
                   </div>
 
                 </div>
 
-                <div ref="nav_target" class="nav_list">
-                  <ul class="nav_ul">
-                    <li class="nav_li" :class="{active:$route.path==='/'}">
-                      <router-link to="/" class="nav_a">
-                        首页
-                      </router-link>
-                    </li>
-                                                                
-                      
-					  
-                                              <li class="nav_li" v-if="$check_action('/notice/list','get')" :class="{active:$route.path==='/notice/list'}">
-                          <router-link to="/notice/list" class="nav_a">
-                              通知公告
-                          </router-link>
-                        </li>
-                                                                    <li class="nav_li" v-if="$check_action('/article/list','get')" :class="{active:$route.path==='/article/list'}">
-                          <router-link to="/article/list" class="nav_a">
-                            {{"游戏资讯" || "新闻通知"}}
-                          </router-link>
-                        </li>
-                                                                                                                <li class="nav_li" v-if="$check_action('/goods/list','get')" :class="{active:$route.path==='/goods/list'}">
-                          <router-link to="/goods/list" class="nav_a">
-                              道具商城                          </router-link>
-                        </li>
-                        <li class="nav_li" v-if="$check_action('/goods/list','get')">
-                            <el-dropdown>
-                              <span class="el-dropdown-link nav_a" >
-                                商城管理<i class="el-icon-arrow-down el-icon--right"></i>
-                              </span>
-                              <el-dropdown-menu slot="dropdown">
-                                <div class="dro" >
-                                  <li v-for="(o,i) in my_cart" class="dro_li" :class="{active:$route.path===o.url}">
-                                      <i></i>
-                                    <router-link :to="o.url" class="nav_a">
-                                      {{o.name}}
-                                    </router-link>
-                                  </li>
-
-                                </div>
-
-                              </el-dropdown-menu>
-                            </el-dropdown>
-                        </li>
-                                            					                                  <li v-if="nav_top && i < top_max && $check_action(o.path, 'get')" v-for="(o,i) in nav_top" v-bind:key="i" class="nav_li" :class="{active:$route.path===o.path}">
-                      <router-link :to="o.path" class="nav_a">
-                        {{o.page_title}}
-                      </router-link>
-                    </li>
-                    <li v-if="nav_top.length > top_max" class="nav_li">
-                      <div ref="more" class="more" @click="change()">
-                        <span class="more_text">更多</span>
-                        <span class="caret" v-bind:style="
-												{transform: 'rotate('+ angle1 +'deg)'}"/>
-                      </div>
-                      <div v-show="show" class="dropdown">
-                        <div v-if="i >= top_max" class="item" v-for="(o,i) in nav_top">
-                          <router-link :to="o.path" class="nav_a">
-                            {{o.page_title}}
-                          </router-link>
-                        </div>
-                      </div>
-                    </li>
-                  </ul>
-                </div>
-
                 <div ref="mini" class="mini_nav" @click="open_mini()">
                   <div ref="mini" class="mini">
                     <span class="mini_text">菜单</span>
-                    <span class="caret" v-bind:style="
-												{transform: 'rotate('+ angle3 +'deg)'}"/>
+                    <span class="caret" v-bind:style="{transform: 'rotate('+ angle3 +'deg)'}"/>
                   </div>
                 </div>
 
@@ -211,32 +183,25 @@
         my_show: false,
         nav_top: [],
         my_cart:[
-                         {
-                name: "我的购物车",
-                url: "/cart/list",
-              },
-              {
-                name: "我的订单",
-                url: "/order/list",
-              },
-                                                           ],
-        my_nav: [
           {
-            name: "我的账户",
-            url: "/user/index",
+            name: "我的购物车",
+            url: "/cart/list",
           },
-
-
+          {
+            name: "我的订单",
+            url: "/order/list",
+          },
         ],
+        my_nav: [],
         not_login_dropdown: [{
           name: "登录",
           url: "/account/login",
         },
-                          {
-                name: "注册",
-                url: "/account/register",
-              },
-                    ],
+        {
+          name: "注册",
+          url: "/account/register",
+        },
+        ],
         showInput: false,
         search_val: "",
         logo: "",
@@ -245,9 +210,9 @@
         user_avatar:'',
         my_home_page_auth_list: [
           "forum",
-                                                                "community_post",
-                                                                                                                                                                                                              ],
-              };
+          "community_post",
+        ],
+      };
     },
     computed: {
       my_home_page_auth() {
@@ -275,10 +240,9 @@
           }
         })
         let arr = this.messageInformListAll.map(item => {
-					return item.type
-				})
-        // 去重
-				this.messageTypeList = [...new Set(arr)]
+          return item.type
+        })
+        this.messageTypeList = [...new Set(arr)]
 
         let list = await this.$get("~/api/message_inform/get_list?user_id=" + this.user.user_id + "&like=0",{type: this.messageType})
         if(this.messageType == '消息') {
@@ -405,7 +369,6 @@
         sessionStorage.removeItem('avatar');
         sessionStorage.removeItem('user_id');
         location.reload();
-        // location.href = location.href
       },
 
       submit_search() {
@@ -413,7 +376,6 @@
           return;
         }
         this.$router.push("/search?word=" + this.search_val);
-        // this.$refs.navbar_toggle.$el.click();
       },
 
       change() {
@@ -458,7 +420,7 @@
           _this.$refs.search.style.display = 'none';
           _this.angle3 = 0;
         } else {
-          _this.$refs.nav_target.style.display = 'block';
+          _this.$refs.nav_target.style.display = 'flex';
           _this.$refs.search.style.display = 'flex';
           _this.angle3 = angle;
         }
@@ -474,12 +436,11 @@
         var _this = this;
         var display = _this.$refs.nav_target.style.display;
         if (width >= 960 && display === 'none') {
-          _this.$refs.nav_target.style.display = 'block';
+          _this.$refs.nav_target.style.display = 'flex';
           this.$refs.search.style.display = 'flex';
         }
       },
       isInNavTop(table_name) {
-        // 使用 some 方法检查是否有匹配的 table_name
         return this.nav_top.some(item => item.table_name === table_name);
       },
       getTablePath(table_name) {
@@ -541,10 +502,45 @@
 </script>
 
 <style scoped="scoped">
+  /* 下拉菜单样式 */
+  .nav_li_inline >>> .el-dropdown-menu {
+    padding: 0;
+  }
+
+  .nav_li_inline >>> .el-dropdown-menu .dro {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+  }
+
+  .nav_li_inline >>> .el-dropdown-menu .dro .dro_li {
+    float: none;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    text-align: left;
+  }
+
+  .nav_li_inline >>> .el-dropdown-menu .dro .dro_li a {
+    flex: 1;
+    display: block;
+    padding: 0 15px;
+    white-space: nowrap;
+    width: 100%;
+    height: 40px;
+    font-size: 14px;
+    line-height: 40px;
+    color: #333;
+  }
+
+  .nav_li_inline >>> .el-dropdown-menu .dro .dro_li a:hover {
+    background-color: #f5f5f5;
+    color: #4a90e2;
+  }
 
   .header_warp {
-    background-color: var(--color_primary);
-    height: 4rem;
+    background-color: #4a90e2;
+    height: 4rem !important;
     color: white;
     font-weight: 600;
     box-shadow: 0 0.1rem 0.3rem rgba(0, 0, 0, 0.15);
@@ -559,22 +555,79 @@
     background-color: transparent;
   }
 
-  .logo {
-    font-size: 1.3rem;
-    float: left;
+  .conton-top {
+    display: flex;
+    align-items: center;
     height: 4rem;
+  }
 
+  .logo {
+    height: 4rem;
     display: flex;
     justify-content: center;
     align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
   }
 
-  .nav_list {
-    float: left;
+  .logo-icon {
+    height: 2rem;
+    width: auto;
+  }
+
+  .logo-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* 内联导航 - 关键修改 */
+  .nav_inline {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    margin: 0 10px;
+  }
+
+  .nav_ul_inline {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex-wrap: nowrap;
+  }
+
+  .nav_li_inline {
+    flex-shrink: 0;
+  }
+
+  .nav_a_inline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 4rem;
+    padding: 0 12px;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    transition: color 0.2s, background-color 0.2s;
+  }
+
+  .nav_a_inline:hover {
+    color: #fff;
+    background-color: rgba(255,255,255,0.1);
+  }
+
+  .nav_li_inline.active .nav_a_inline {
+    color: #fff;
+    border-bottom: 2px solid #fff;
   }
 
   .caret {
-    margin-left: 0.875rem;
+    margin-left: 0.5rem;
     display: inline-block;
     width: 0;
     height: 0;
@@ -595,43 +648,24 @@
     transform: translateY(-60px);
   }
 
-  ul {
-    margin: 0;
-    padding: 0;
-  }
-
-  li {
-    float: left;
-    list-style: none;
-  }
-
-  li a {
-    color: #ddd;
-    height: 4rem;
-    width: 5rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
   .more {
     height: 4rem;
-    width: 4rem;
     display: flex;
-    justify-content: center;
     align-items: center;
+    padding: 0 12px;
+    cursor: pointer;
+    color: rgba(255,255,255,0.85);
+    font-size: 0.9rem;
   }
 
-  .caret:hover,
   .more:hover {
-    cursor: pointer;
-    color: #909399;
+    color: #fff;
   }
 
   .dropdown {
     position: absolute;
-    top: 5rem;
-    left: -1.5rem;
+    top: 4rem;
+    left: 0;
     height: auto;
     background-color: white;
     width: 8rem;
@@ -640,6 +674,7 @@
     border-radius: 0.3rem;
     flex-direction: column;
     font-size: 0.8rem;
+    z-index: 100;
   }
 
   .dropdown .my_item a {
@@ -672,7 +707,7 @@
   }
 
   .dropdown .my_item:hover {
-    background-color: #909399;
+    background-color: #4a90e2;
   }
 
   .dropdown .item a {
@@ -685,20 +720,19 @@
   .dropdown .item a:hover {
     border-radius: 0.3rem;
     color: #fff !important;
-    background-color: #909399;
+    background-color: #4a90e2;
   }
 
   .user {
     position: relative;
-    margin-left: 2rem;
     height: 4rem;
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    float: right;
-   /* width: 6rem;*/
-    margin-right: 1rem;
+    flex-shrink: 0;
+    margin-left: auto;
+    margin-right: 0.5rem;
   }
 
   .own:hover {
@@ -707,13 +741,11 @@
   }
 
   .search-box {
-    width: 15rem;
     height: 4rem;
-    float: right;
-    position: relative;
     display: flex;
-    justify-content: flex-end;
     align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 0;
   }
 
   .search_pic {
@@ -742,21 +774,16 @@ span.own_text {
     padding-left: 15px;
 }
 
-
-
   .search-btn {
     display: flex;
     justify-content: center;
     align-items: center;
     width: 2.5rem;
     height: 2.5rem;
-    background: #909399;
+    background: #fff;
     border: 0;
     opacity: 1;
     border-radius: 0 4px 4px 0;
-  }
-
-  .search-btn:hover {
     cursor: pointer;
   }
 
@@ -767,82 +794,117 @@ span.own_text {
     opacity: 1;
     border-right: none;
     border-radius: 4px 0 0 4px;
-    width: 12.5rem
+    width: 9.5rem;
   }
 
   .mini_nav {
     display: none;
   }
 
+  /* 响应式 */
   @media (max-width: 1200px) {
-
     .search-box {
       width: 10rem;
     }
 
     .search-txt {
-      width: 7.5rem
+      width: 7.5rem;
     }
 
-    .user {
-      margin-left: 0;
+    .nav_a_inline {
+      padding: 0 8px;
+      font-size: 0.85rem;
     }
   }
 
   @media (max-width: 960px) {
-
-    .nav_list {
-      color: var(--color_primary);
-      padding-top: 3.5rem;
-      background-color: white;
-      display: none;
+    .nav_inline {
       position: absolute;
-      top: 5rem;
-      right: 6rem;
-      width: 12rem;
-      /*height: 20rem;*/
-      border-radius: 0.5rem;
-      box-shadow: 0 0.1rem 0.3rem rgba(0, 0, 0, 0.15);
+      top: 4rem;
+      left: 0;
+      right: 0;
+      background-color: #fff;
+      display: none;
+      flex-direction: column;
+      margin: 0;
+      padding: 1rem 0;
+      box-shadow: 0 0.3rem 0.5rem rgba(0,0,0,0.1);
+      z-index: 99;
     }
 
-    .nav_list ul {
+    .nav_inline.show {
       display: flex;
+    }
+
+    .nav_ul_inline {
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      width: 100%;
+    }
+
+    .nav_a_inline {
+      height: 3rem;
+      color: #333;
+      justify-content: flex-start;
+      padding: 0 1.5rem;
+    }
+
+    .nav_a_inline:hover {
+      color: #4a90e2;
+      background-color: #f5f5f5;
+    }
+
+    .nav_li_inline.active .nav_a_inline {
+      color: #4a90e2;
+      border-bottom: none;
+      border-left: 3px solid #4a90e2;
     }
 
     .dropdown {
-      left: -2rem;
+      position: static;
+      width: 100%;
+      box-shadow: none;
     }
 
     .search-box {
       position: absolute;
-      top: 5rem;
-      right: 7rem;
+      top: 4rem;
+      right: 4rem;
       display: none;
     }
 
+    .search-txt {
+      width: 8rem;
+    }
 
     .mini_nav {
-      float: right;
-      width: 4rem;
+      position: absolute;
+      right: 0.5rem;
+      width: 3rem;
       height: 4rem;
       display: flex;
       justify-content: center;
       align-items: center;
+      cursor: pointer;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .mini_nav:hover {
+      color: #fff;
+    }
+
+    .user {
+      position: absolute;
+      right: 4rem;
     }
 
     .dropdown {
-      left: -4rem;
-      width: 12rem;
-    }
-
-    .user .dropdown {
       left: -3rem;
       width: 8rem;
     }
 
+    .user .dropdown {
+      left: -4rem;
+    }
   }
 
 </style>

@@ -73,14 +73,47 @@ export default {
 </script>
 
 <style scoped>
-	.swiper-imgs{
-		background-repeat: no-repeat;
-		background-size: cover;
-		height: 18.75rem;
-	}
-	@media (max-width: 996px) {
-	    .swiper-imgs {
-	        height: 12.5rem;
-	    }
-	}
+/* 轮播图容器 - 占满父容器宽度 */
+:deep(.carousel) {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* 轮播图片 - 16:9比例，cover模式不拉伸 */
+:deep(.swiper-imgs) {
+  width: 100%;
+  height: calc(100vw * 9 / 16);
+  max-height: 450px;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+}
+
+/* 轮播控件 */
+:deep(.carousel-control-prev),
+:deep(.carousel-control-next) {
+  width: 5%;
+  opacity: 0.6;
+}
+:deep(.carousel-control-prev:hover),
+:deep(.carousel-control-next:hover) {
+  opacity: 1;
+}
+:deep(.carousel-indicators) {
+  bottom: 10px;
+}
+:deep(.carousel-indicators li) {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* 移动端适配 */
+@media (max-width: 996px) {
+  :deep(.swiper-imgs) {
+    height: calc(100vw * 9 / 16);
+    max-height: none;
+  }
+}
 </style>

@@ -187,6 +187,10 @@
 		line-height: 48px;
 	}
 
+	.btn_item span {
+		color: #fff;
+	}
+
 	.flex_cc {
 		display: flex;
 		justify-content: center;

@@ -21,66 +21,7 @@
 		</div>
 
 
-		<div class="warp product" v-if="$check_action('/goods/list', 'get')">
-		    <div class="container">
-		        <div class="row">
-		            <div class="col-12">
-		                <div class="article_recommend">
-		                    <div class="title">
-									                        <span> 道具商城 </span>
-									                    </div>
-							<div class="text_t"><span></span></div>
-		                    <div class="more_box">
-		                        <router-link to="/goods/list" class="pro_more more">
-		                            <span class="mor">更多</span>
-		                        </router-link>
-		                    </div>
-
-		                </div>
-		                <!-- 商品推荐列表组件 -->
-						<div class="list_goods_box">
-						 <div class="Left_box">
-								<span class="i"></span>
-								<span class="i"></span>
-								<span class="i"></span>
-							</div>
-						   <list_goods  :list="list_goods"/>
-						<goods_slisd  :list="list_goods"/>
-
-		                <!-- 商品推荐表格组件 -->
-		                <div class="overflow-auto table_goods" >
-		                    <table id="list_goods" role="table" aria-busy="false" :aria-colcount="fields_goods.length"
-		                           class="table b-table table-striped table-hover">
-		                        <thead>
-		                        <tr>
-		                            <th v-for="(o,i) in fields_goods" :key="i">
-		                                {{o.label}}
-		                            </th>
-		                        </tr>
-		                        </thead>
-		                        <tbody>
-		                        <tr v-for="(o, i) in list_table_goods" :key="i">
-		                            <td v-for="(oj,n) in fields_goods" @click="to_details('goods',o)">
-		                                <img v-if="oj.type && oj.type == '图片' " :src="$fullUrl(o[oj.key])" alt=""
-		                                     v-default-img="'../../public/img/default.png'">
-		                               <span v-else-if="oj.key === 'create_time'">{{ o[oj.key] | formatDate}}</span>
-		                                <span v-else>{{ o[oj.key] }}</span>
-		                            </td>
-		                        </tr>
-		                        </tbody>
-		                    </table>
-		                </div>
-						 <div class="right_box">
-								<span class="i"></span>
-								<span class="i"></span>
-								<span class="i"></span>
-                        </div>
-						</div>
-
-		            </div>
-		        </div>
-		    </div>
-		</div>
+		
 		<div class="warp article_s">
 		    <!-- 容器 -->
 		    <div class="container">
@@ -135,6 +76,67 @@
 								<span class="i"></span>
 								<span class="i"></span>
                         	</div>
+						</div>
+
+		            </div>
+		        </div>
+		    </div>
+		</div>
+
+		<div class="warp product" v-if="$check_action('/goods/list', 'get')">
+		    <div class="container">
+		        <div class="row">
+		            <div class="col-12">
+		                <div class="article_recommend">
+		                    <div class="title">
+									                        <span> 道具商城 </span>
+									                    </div>
+							<div class="text_t"><span></span></div>
+		                    <div class="more_box">
+		                        <router-link to="/goods/list" class="pro_more more">
+		                            <span class="mor">更多</span>
+		                        </router-link>
+		                    </div>
+
+		                </div>
+		                <!-- 商品推荐列表组件 -->
+						<div class="list_goods_box">
+						 <div class="Left_box">
+								<span class="i"></span>
+								<span class="i"></span>
+								<span class="i"></span>
+							</div>
+						   <list_goods  :list="list_goods"/>
+						<goods_slisd  :list="list_goods"/>
+
+		                <!-- 商品推荐表格组件 -->
+		                <div class="overflow-auto table_goods" >
+		                    <table id="list_goods" role="table" aria-busy="false" :aria-colcount="fields_goods.length"
+		                           class="table b-table table-striped table-hover">
+		                        <thead>
+		                        <tr>
+		                            <th v-for="(o,i) in fields_goods" :key="i">
+		                                {{o.label}}
+		                            </th>
+		                        </tr>
+		                        </thead>
+		                        <tbody>
+		                        <tr v-for="(o, i) in list_table_goods" :key="i">
+		                            <td v-for="(oj,n) in fields_goods" @click="to_details('goods',o)">
+		                                <img v-if="oj.type && oj.type == '图片' " :src="$fullUrl(o[oj.key])" alt=""
+		                                     v-default-img="'../../public/img/default.png'">
+		                               <span v-else-if="oj.key === 'create_time'">{{ o[oj.key] | formatDate}}</span>
+		                                <span v-else>{{ o[oj.key] }}</span>
+		                            </td>
+		                        </tr>
+		                        </tbody>
+		                    </table>
+		                </div>
+						 <div class="right_box">
+								<span class="i"></span>
+								<span class="i"></span>
+								<span class="i"></span>
+                        </div>
 						</div>
 
 		            </div>
@@ -642,8 +644,7 @@
 	}
 
 	.swiper_img {
-	    width: 60%;
-	    height: 18.75rem;
+	    width: 100%;
 	}
 
 	.card_notice {
@@ -775,12 +776,11 @@
 
 	@media (max-width: 996px) {
 	    .swiper_img {
-	        width: 100%;
-	        height: 12.5rem;
+	        width: 50%;
 	    }
 
 	    .card_notice {
-	        width: 100%;
+	        width: 50%;
 	        padding-left: 0;
 	    }
 	}

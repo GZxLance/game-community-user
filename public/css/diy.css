@@ -20,7 +20,7 @@
 .page_message .card_message button,
 .page_forum .container .row .card_forum_list .search_box>.add_forum,
 .page_header .conton-top .user .ml {
-  background: #157ac2 !important;
+  background: #4a90e2 !important;
 }
 
 .page_user .el-button:hover,
@@ -45,7 +45,7 @@
 .page_header .conton-top .user .ml:hover {
   background: #ffffff !important;
   filter: brightness(1.1);
-  color: #157ac2 !important;
+  color: #4a90e2 !important;
 }
 
 #app .page_order .card_order .goods_list .item_goods .middle_info .title,
@@ -317,7 +317,7 @@ table {
   --color_info: #26d2ff;
   --color_info_b: #15baf8;
   --color_info_h: #58e6ff;
-  --color_primary: #ffffff;
+  --color_primary: #4a90e2;
   --color_primary_b: #317ef3;
   --color_primary_h: #fdf6e3;
   --color_default: #666;
@@ -3607,7 +3607,7 @@ textarea:hover {
 input.form-control:focus,
 input:focus,
 textarea:focus {
-  border: 1px solid #157ac2;
+  border: 1px solid #4a90e2;
 }
 
 input.el-input__inner {
@@ -3722,7 +3722,7 @@ select option {
 .page_goods .iudis_box .search_box input:focus,
 .page_article .iudis_box .search_box input:focus {
   box-shadow: none;
-  border: 2px solid #157ac2;
+  border: 2px solid #4a90e2;
 }
 
 .diy_list .diy_list_container .diy_list_search .view.Search .btn,
@@ -3743,7 +3743,7 @@ select option {
   color: #fff;
   line-height: 18px;
   border: 0 none !important;
-  background: #157ac2 !important;
+  background: #4a90e2 !important;
   outline: none !important;
   box-shadow: none !important;
   border-radius: 17px;
@@ -3930,7 +3930,7 @@ select option {
   font-size: 18px;
   font-weight: bold;
   color: #fff;
-  background-color: #157ac2;
+  background-color: #4a90e2;
   border-radius: 4px 4px 0 0;
 }
 
@@ -3958,7 +3958,7 @@ select option {
   position: relative;
   display: block;
   z-index: 999;
-  color: #157ac2;
+  color: #4a90e2;
   font-size: 20px;
   padding: 0 55px;
 }
@@ -3977,7 +3977,7 @@ select option {
   padding-right: 0 !important;
   position: relative;
   z-index: 999;
-  background-color: #157ac2;
+  background-color: #4a90e2;
   border-radius: 10px;
   position: absolute;
   top: 90px;
@@ -3997,7 +3997,7 @@ select option {
   padding: 0;
   font-size: 14px !important;
   font-weight: normal;
-  color: #157ac2 !important;
+  color: #4a90e2 !important;
   border: 0 none !important;
   background: none !important;
   box-shadow: none !important;
@@ -4016,7 +4016,7 @@ select option {
   bottom: 1px;
   left: 0;
   right: 0;
-  border-bottom: 1px solid #157ac2;
+  border-bottom: 1px solid #4a90e2;
 } */
 .article_recommend .more_box .more:after,
 .diy_recommend .more_box .more:after,
@@ -4043,7 +4043,7 @@ select option {
 .article_list_title .more_box .more:hover::after,
 .good_list_title .more_box .more:hover::after,
 .diy_list_title .more_box .more:hover::after {
-  color: #157ac2 !important;
+  color: #4a90e2 !important;
 }
 
 .article_recommend .more_box .more:hover span,
@@ -4160,17 +4160,17 @@ select option {
   font-size: 0;
   font-weight: bold;
   border-radius: 20px;
-  border: 1px solid #157ac2;
-  background: #157ac2;
+  border: 1px solid #4a90e2;
+  background: #4a90e2;
 }
 
 .comment_box .list_comment .item_comment_box .right_block .comment_reply .btn::after {
-  content: 'Reply';
+  content: '回复';
   font-size: 14px;
 }
 
 .comment_box .list_comment .item_comment_box .right_block .comment_reply .btn:nth-child(2)::after {
-  content: 'Delete';
+  content: '删除';
   font-size: 14px;
   color: #fff;
 }
@@ -4181,8 +4181,8 @@ select option {
 
 .comment_box .list_comment .item_comment_box .right_block .comment_reply .btn:hover {
   color: #fff;
-  background: #157ac2;
-  border-color: #157ac2;
+  background: #4a90e2;
+  border-color: #4a90e2;
 }
 
 .comment_box .list_comment .item_comment_box .list_reply {
@@ -4192,8 +4192,8 @@ select option {
 
 .comment_box .list_comment .item_comment_box .list_reply .btn-outline {
   color: #fff;
-  background: #157ac2;
-  border-color: #157ac2;
+  background: #4a90e2;
+  border-color: #4a90e2;
   font-size: 13px;
   padding: 1px 5px !important;
 }
@@ -4269,12 +4269,12 @@ select option {
   font-weight: bold;
   color: #fff !important;
   border-radius: 4px !important;
-  background-color: #157ac2 !important;
+  background-color: #4a90e2 !important;
 }
 
 .submit_button:hover,
 .form_editor .btn_publish .btn:hover {
-  background: #157ac2 !important;
+  background: #4a90e2 !important;
   color: #fff !important;
 }
 
@@ -4303,7 +4303,7 @@ select option {
 #app .pagination .page-item.active .page-link {
   font-weight: bold;
   color: #fff !important;
-  background: #157ac2 !important;
+  background: #4a90e2 !important;
 }
 
 .page_article .list_article,
@@ -5150,51 +5150,51 @@ select option {
 
 .page_header .my_header {
   height: auto !important;
-  background: #157ac2;
+  background: #4a90e2;
 }
 
 .page_header .conton-top {
   display: flex;
   align-items: center;
-  margin: 0 50px;
-  height: 80px;
-  justify-content: space-around;
+  margin: 0 20px;
+  height: 4rem;
+  justify-content: flex-start;
+  gap: 0;
 }
 
 .page_header .conton-top>a .logo {
   position: relative;
-  display: block;
-  /* padding-left: 40px; */
-  font-size: 20px;
-  font-weight: 800;
-  font-style: italic;
+  display: flex;
+  align-items: center;
+  font-size: 1.1rem;
+  font-weight: 600;
   color: #fff;
-  /* background-color: #157ac2; */
-  height: 50px;
-  line-height: 50px;
-  border-radius: 10px;
+  height: 4rem;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .page_header .conton-top .search-box {
   bottom: auto;
-  height: 50px !important;
-  margin: 0 20px;
-  background-color: #fff;
-  border: #fff;
-  border-radius: 35px;
-  width: 34%;
+  margin: 0 10px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  width: auto;
+  flex-shrink: 0;
 }
 
 .page_header .conton-top .search-box .search-txt {
   flex: 1;
   min-width: 0;
-  padding-right: 50px;
-  padding-left: 20px;
-  height: 100% !important;
+  padding-right: 10px;
+  padding-left: 10px;
+  height: 2.5rem !important;
   font-size: 14px !important;
-  /* color: #fff; */
-  background: none;
-  border: none;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-right: none;
+  border-radius: 4px 0 0 4px;
 }
 
 .page_header .conton-top .search-box .search-txt::-moz-placeholder {
@@ -5210,33 +5210,22 @@ select option {
 }
 
 .page_header .conton-top .search-box .search-btn {
-  position: absolute;
-  top: 8px;
-  right: 10px;
   flex-shrink: 0;
-  background: #157ac2 !important;
-  height: 34px !important;
-  width: 60px !important;
-  border-radius: 17px;
-  line-height: 34px;
+  background: #fff !important;
+  height: 2.5rem !important;
+  width: 2.5rem !important;
+  border-radius: 0 4px 4px 0;
+  border: 1px solid #ddd;
+  border-left: none;
 }
 
 .page_header .conton-top .search-box .search-btn:before {
-  content: '';
-  position: absolute;
-  top: 21%;
-  left: 33%;
-  display: block;
-  width: 21px;
-  height: 21px;
-  background-image: url(../img/icon_search_white.svg);
-  background-repeat: no-repeat;
-  background-position: bottom;
-  background-size: 100%;
+  display: none;
 }
 
 .page_header .conton-top .search-box .search-btn svg {
-  display: none;
+  display: block;
+  color: #666;
 }
 
 .page_header .conton-top .search-box .search-btn:hover {
@@ -5244,20 +5233,19 @@ select option {
 }
 
 .page_header .conton-top .user {
-  /* top: 63px; */
-  /* right: -58px; */
   left: auto;
   bottom: auto;
-  height: auto;
-  /* display: flex
-; */
-  /* justify-content: flex-end; */
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
   color: #5e6671;
+  margin-left: auto;
 }
 
 .page_header .conton-top .user .ml {
   position: relative;
-  padding: 0 40px;
+  padding: 0 15px;
   height: 36px;
   line-height: 36px;
   color: #fff !important;
@@ -5295,14 +5283,14 @@ select option {
 .page_header .conton-top .user .own .user_pr {
   padding: 5px 10px;
   align-items: center;
-  background: #157ac2;
+  background: transparent;
   border-radius: 26px;
 }
 
 .page_header .conton-top .user .own .img_box {
-  width: 30px;
-  height: 30px;
-  margin-right: 10px;
+  width: 32px;
+  height: 32px;
+  margin-right: 8px;
 }
 
 .page_header .conton-top .user .own .img_box img {
@@ -5315,7 +5303,7 @@ select option {
 }
 
 .page_header .conton-top .user .own .own_text {
-  font-size: 15px;
+  font-size: 14px;
   line-height: 20px;
   color: #fff;
 }
@@ -5510,7 +5498,7 @@ select option {
   /* 轮播图里面的小圆点 */
 }
 
-.banner>.container {
+/* .banner>.container {
   max-width: 100% !important;
 }
 
@@ -5521,23 +5509,14 @@ select option {
 .banner .sw_no {
   display: block;
   margin: 0 !important;
-}
-
+} */
+/* 
 .banner .sw_no .swiper_img {
   height: 100%;
   width: 100%;
 }
 
-/* .banner .sw_no .swiper_img .carousel-inner:before {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  background: rgba(0, 0, 0, 0.1);
-  z-index: 1;
-} */
+
 
 .banner .sw_no .swiper_img .carousel-item {
   border-radius: 0 0 32px 32px;
@@ -5579,17 +5558,22 @@ select option {
 .banner .sw_no .swiper_img .carousel .carousel-control-next {
   left: auto;
   right: 40px;
-}
+} */
 
+/* 轮播图样式已迁移到 swiper_img.vue 组件内部统一管理 */
+/* 以下样式已注释 - 如需调整请修改 swiper_img.vue
 .banner .sw_no .swiper_img .carousel .carousel-inner .carousel-item .swiper-imgs {
-  height: 35rem;
-  background-size: 100% 100%;
-  border-radius: 0 0 32px 32px;
+  height: calc(100vw * 9 / 16);
+  max-height: 450px;
+  background-size: cover;
+  background-position: center center;
+  border-radius: 8px;
 }
 
 .banner .sw_no .swiper_img .carousel .carousel-inner .carousel-item .swiper-imgs:hover {
   cursor: pointer;
 }
+*/
 
 .banner .carousel-control-next-icon,
 .banner .carousel-control-prev-icon {
